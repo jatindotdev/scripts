@@ -9,6 +9,25 @@ are trusted local code, not sandboxed plugins.
 - [GitHub CLI](https://cli.github.com/) for GitHub commands. Authenticate `gh`
   with access to the repository before watching checks.
 
+## Install the CLI
+
+Clone this repository, then run:
+
+```sh
+./install.sh
+scripts --help
+```
+
+The installer links `scripts` in `~/.local/bin` to this clone. It creates the
+directory if needed and reports how to add it to `PATH` if it is not already
+there. It never changes shell configuration or overwrites an existing command.
+Re-running it for the same clone is safe.
+
+Use `./install.sh --bin-dir "/path/to/bin"` or set `SCRIPTS_BIN_DIR` to choose
+another directory. The flag takes precedence. Bun must remain on `PATH`, and
+the clone must remain in place: moving or deleting it breaks the link. To
+uninstall, remove the `scripts` symlink from the chosen bin directory.
+
 ## Run from the source tree
 
 ```sh
